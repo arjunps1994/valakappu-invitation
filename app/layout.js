@@ -5,7 +5,7 @@ const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600", "7
 const ml = Noto_Serif_Malayalam({ subsets: ["malayalam"], weight: ["500", "700"], variable: "--font-ml" });
 
 const title = "ജൂഹിയുടെ വളകാപ്പ് | Valakappu";
-const description = "You are warmly invited to Juhi's Valakappu on 5 December 2026, 2:30 PM at Heritage 1866, Melur, Thalassery.";
+const description = "You are warmly invited to Juhi's Valakappu on 5 December 2026, 3:00 PM at Heritage 1866, Melur, Thalassery.";
 
 export const metadata = { title, description, openGraph: { title, description, type: "website" } };
 

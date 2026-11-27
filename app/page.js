@@ -1,15 +1,12 @@
-import Countdown from "./Countdown";
 import Gate from "./Gate";
 
-const PHONE = "91XXXXXXXXXX"; // TODO: your WhatsApp number, country code + number, no + or spaces
 const PLACE = "Heritage 1866, Melur, Thalassery, Kannur, Kerala";
 const Q = encodeURIComponent("Heritage 1866 Melur Thalassery Kannur");
 
-const rsvp = `https://wa.me/${PHONE}?text=${encodeURIComponent("Hi Arju, I'll be attending Juhi's Valakappu on 5 Dec.")}`;
 const cal = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
   action: "TEMPLATE",
   text: "Valakappu - Arju & Juhi",
-  dates: "20261205T143000/20261205T203000",
+  dates: "20261205T150000/20261205T210000",
   ctz: "Asia/Kolkata",
   location: PLACE,
 });
@@ -21,51 +18,56 @@ export default function Page() {
         <p className="eyebrow rise" style={{ "--d": "0s" }}>You are invited to</p>
         <h1 className="ml rise" lang="ml" style={{ "--d": ".15s" }}>ജൂഹിയുടെ<br />വളകാപ്പ്</h1>
         <p className="when rise" style={{ "--d": ".5s" }}>
-          5 December 2026<span>2:30 PM to 8:30 PM</span>
+          5 December 2026<span>3:00 PM to 9:00 PM</span>
         </p>
       </>}>
       <div className="details">
-      <p className="names">Arju <em>&amp;</em> Juhi</p>
-      <Countdown />
+        <section className="sec">
+          <p className="kicker">Save the date</p>
+          <div className="date">
+            <span className="dow">Saturday</span>
+            <b>05</b>
+            <span className="mon">December 2026</span>
+          </div>
+          <p className="time"><span aria-hidden="true">🕒</span> 3:00 PM to 9:00 PM</p>
+          <a className="btn ghost" href={cal} target="_blank" rel="noopener noreferrer">Add to Calendar</a>
+        </section>
 
-      <div className="cards">
-      <section className="card">
-        <h2>When</h2>
-        <p className="big">Saturday, 5 December 2026</p>
-        <p>2:30 PM to 8:30 PM</p>
-        <a className="btn ghost" href={cal} target="_blank" rel="noopener noreferrer">Add to Calendar</a>
-      </section>
+        <hr className="orn" />
 
-      <section className="card">
-        <h2>Dress Code</h2>
-        <p>It would be nice if you can come in traditional attire.</p>
-        <div className="attire">
-          <div><span aria-hidden="true">🥻</span><b>Ladies</b><p>Saree / Dhawani</p></div>
-          <div><span aria-hidden="true">👘</span><b>Gents</b><p>Kurta / Shirt with Mundu</p></div>
-        </div>
-      </section>
+        <section className="sec">
+          <h2>Dress Code</h2>
+          <p className="lead">It would be nice if you can come in traditional attire.</p>
+          <h3>Ladies</h3>
+          <div className="looks">
+            <figure><div className="arch"><img src="/attire-saree.png" alt="Silk saree" loading="lazy" /></div><figcaption>Saree</figcaption></figure>
+            <figure><div className="arch"><img src="/attire-dhawani.png" alt="Dhawani (half saree)" loading="lazy" /></div><figcaption>Dhawani</figcaption></figure>
+          </div>
+          <h3>Gents</h3>
+          <div className="looks">
+            <figure><div className="arch"><img src="/attire-kurta-mundu.png" alt="Kurta with mundu" loading="lazy" /></div><figcaption>Kurta &amp; Mundu</figcaption></figure>
+            <figure><div className="arch"><img src="/attire-shirt-mundu.png" alt="Shirt with mundu" loading="lazy" /></div><figcaption>Shirt &amp; Mundu</figcaption></figure>
+          </div>
+        </section>
 
-      <section className="card wide">
-        <h2>Where</h2>
-        <p className="big">Heritage 1866</p>
-        <p>Melur, Thalassery, Kannur, Kerala</p>
-        <iframe
-          title="Map showing Heritage 1866, Melur, Thalassery"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          src={`https://www.google.com/maps?q=${Q}&output=embed`}
-        />
-        <a className="btn" href={`https://www.google.com/maps/search/?api=1&query=${Q}`} target="_blank" rel="noopener noreferrer">Get Directions</a>
-      </section>
+        <hr className="orn" />
 
-      <section className="card wide">
-        <h2>RSVP</h2>
-        <p>Do let us know you&apos;re joining us.</p>
-        <a className="btn" href={rsvp} target="_blank" rel="noopener noreferrer">RSVP on WhatsApp</a>
-      </section>
-      </div>
+        <section className="sec">
+          <h2>Venue</h2>
+          <p className="big">Heritage 1866</p>
+          <p className="lead">Melur, Thalassery, Kannur, Kerala</p>
+          <div className="map">
+            <iframe
+              title="Map showing Heritage 1866, Melur, Thalassery"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              src={`https://www.google.com/maps?q=${Q}&output=embed`}
+            />
+          </div>
+          <a className="btn" href={`https://www.google.com/maps/search/?api=1&query=${Q}`} target="_blank" rel="noopener noreferrer">Get Directions</a>
+        </section>
 
-      <footer>With love, Arju &amp; Juhi</footer>
+        <footer>With love, Arju &amp; Juhi</footer>
       </div>
       </Gate>
     </main>
